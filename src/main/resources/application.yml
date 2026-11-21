@@ -23,7 +23,12 @@ spring:
       # Es un properties de VARIABLES DE ENTORNO, no un yaml anidado: los placeholders
       # de este archivo se resuelven con la variable, y el yaml del servicio gana sobre
       # cualquier archivo importado, así que un yaml anidado no llegaría nunca.
-      - "optional:file:${CLINICS_SECRETS_DIR:${user.home}/.config/clinics/secrets}/sync[.properties]"
+      #
+      # La extensión va ESCRITA, no como pista "[.properties]": con la pista, Spring
+      # busca el archivo sin extensión ("sync"), no lo encuentra y, como el import es
+      # "optional", se lo come en silencio. El servicio arranca entonces con los valores
+      # por defecto: sin credenciales y con la cuenta técnica sin registrar.
+      - "optional:file:${CLINICS_SECRETS_DIR:${user.home}/.config/clinics/secrets}/sync.properties"
       # .env local del repo, leído como properties. "optional" porque el archivo
       # puede no existir: lo que falla después es el placeholder sin default.
       - "optional:file:.env[.properties]"
