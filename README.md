@@ -169,6 +169,8 @@ Kafka (catedra.catalog.{groupId})        Redis (catedra:sync:*)
 | 3 · recuperación por snapshot tras una discontinuidad | `SyncIncrementalIntegrationTest` (el caso del anexo §18.2) |
 | 4 y 5 · búsqueda y filtros sobre la copia local | `CatalogSearchIntegrationTest` |
 | 9 · mensaje duplicado | `CatalogUpdatedKafkaIntegrationTest` (Kafka real) y `ProcessedEventPersistenceTest` |
+| 11 · rechazo de accesos no autenticados o no autorizados | `SecurityLimitsTest` |
+| 12 · pruebas automatizadas de los comportamientos principales | toda la suite de este servicio |
 
 `./gradlew clean build` corre toda la suite sin acceso a la red de la cátedra: lo que no se
 puede probar sin la VPN —el ACL real de `catedra:sync:*`— queda como evidencia local con

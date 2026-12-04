@@ -2,8 +2,7 @@ package com.bartolomeo.clinics.sync.sync.infrastructure.web.controller;
 
 import com.bartolomeo.clinics.sync.sync.domain.model.SyncError;
 import com.bartolomeo.clinics.sync.sync.domain.model.SyncStatus;
-import com.bartolomeo.clinics.sync.sync.domain.ports.in.GetSyncStatusUseCase;
-import com.bartolomeo.clinics.sync.sync.domain.ports.in.ListSyncErrorsUseCase;
+import com.bartolomeo.clinics.sync.sync.application.service.SyncService;
 import com.bartolomeo.clinics.sync.sync.infrastructure.web.dto.SyncErrorResponse;
 import com.bartolomeo.clinics.sync.sync.infrastructure.web.dto.SyncStatusResponse;
 import java.util.List;
@@ -31,15 +30,14 @@ import org.springframework.web.bind.annotation.RestController;
 @RequiredArgsConstructor
 public class SyncController {
 
-    private final GetSyncStatusUseCase statusUseCase;
-    private final ListSyncErrorsUseCase errorsUseCase;
+    private final SyncService syncService;
 
     /**
      * El estado: versiones, si hay una sincronización en curso y cómo terminó la última.
      */
     @GetMapping("/status")
     public ResponseEntity<SyncStatusResponse> status() {
-        SyncStatus status = statusUseCase.status();
+        SyncStatus status = syncService.status();
 
         return ResponseEntity.ok(new SyncStatusResponse(
                 status.localVersion(),
@@ -56,7 +54,7 @@ public class SyncController {
      */
     @GetMapping("/errors")
     public ResponseEntity<List<SyncErrorResponse>> errors() {
-        List<SyncErrorResponse> errores = errorsUseCase.recentErrors().stream()
+        List<SyncErrorResponse> errores = syncService.recentErrors().stream()
                 .map(SyncController::aResponse)
                 .toList();
 
