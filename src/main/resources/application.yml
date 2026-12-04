@@ -37,6 +37,12 @@ server:
   port: 8081
 
 management:
+  health:
+    # El indicador de Redis que trae Spring mira spring.data.redis.*, que es un
+    # Redis local que este servicio no usa. El Redis del que depende de verdad es
+    # el de la catedra, y lo mira CatedraRedisHealthIndicator.
+    redis:
+      enabled: false
   endpoints:
     web:
       exposure:
@@ -193,6 +199,10 @@ management:
   # está caído, la salud tiene que decirlo.
   health:
     redis:
+      enabled: false
+    # El Redis de la catedra tampoco corre en los tests, por la misma razon: el
+    # contributor propio se apaga tambien.
+    catedraRedis:
       enabled: false
 
 logging:
